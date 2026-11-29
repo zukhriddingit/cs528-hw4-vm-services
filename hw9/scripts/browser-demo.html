@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HTTP responses · CS 528</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:920px;margin:5vh auto;padding:0 24px;color:#182e3a}
+h1{font-size:2rem;letter-spacing:-.04em} table{border-collapse:collapse;width:100%;text-align:left}
+th,td{padding:9px 12px;border-bottom:1px solid #cbd5d8;vertical-align:top} th{background:#edf2f3}
+td:first-child,td:nth-child(2){white-space:nowrap;font-family:monospace}button{padding:8px 14px;cursor:pointer}
+footer{margin-top:14px;font:13px monospace} p{margin:.8em 0}
+</style>
+<h1>Browser requests to the GKE file service</h1>
+<p>Each row shows a response received by this browser from the address below.</p>
+<button id="run">Send five requests</button>
+<p id="origin"></p>
+<table><thead><tr><th>Request</th><th>HTTP status</th><th>Response</th></tr></thead><tbody></tbody></table>
+<footer id="timestamp"></footer>
+<script>
+document.querySelector('#origin').textContent=location.origin;
+const requests=[
+  ['GET /0.html','/0.html',{}],
+  ['POST /','/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({file:'0.html'})}],
+  ['GET /999999.html','/999999.html',{}],
+  ['PUT /0.html','/0.html',{method:'PUT'}],
+  ['GET /0.html · Iran','/0.html',{headers:{'X-country':'Iran'}}]
+];
+document.querySelector('#run').onclick=async function(){
+  this.disabled=true;
+  const rows=document.querySelector('tbody');
+  rows.replaceChildren();
+  try {
+    for (const [label,path,init] of requests){
+      const row=rows.insertRow();row.insertCell().textContent=label;
+      const response=await fetch(path,{...init,cache:'no-store'});
+      row.insertCell().textContent=response.status+' '+response.statusText;
+      const body=await response.arrayBuffer();
+      row.insertCell().textContent=response.ok?body.byteLength.toLocaleString()+' bytes of HTML':new TextDecoder().decode(body);
+    }
+    document.querySelector('#timestamp').textContent=new Date().toISOString();
+  } finally {this.disabled=false;}
+};
+</script>
+</html>
