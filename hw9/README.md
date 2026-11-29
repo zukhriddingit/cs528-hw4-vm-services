@@ -36,7 +36,7 @@ gcloud storage cp --if-generation-match=0 --content-type=text/html scripts/brows
 echo "http://$IP/900000009.html"
 ```
 
-Open that URL and select **Send five requests**. Each row comes from a same-origin browser fetch. For deployment views, open Kubernetes Engine → Workloads → web, and Services & Ingress → web.
+Open that URL and select **Send five requests**. Each row comes from a same-origin browser fetch. To use an authenticated tunnel, run `kubectl -n hw9 port-forward service/web 18660:80` and open `http://127.0.0.1:18660/900000009.html`. For deployment views, open Kubernetes Engine → Workloads → web, and Services & Ingress → web.
 
 ## After grading
 
