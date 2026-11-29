@@ -5,4 +5,4 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY app.py .
 USER 65532:65532
 EXPOSE 8080
-CMD ["gunicorn","--bind=0.0.0.0:8080","--workers=2","--threads=4","--access-logfile=-","app:app"]
+CMD ["gunicorn","--bind=0.0.0.0:8080","--no-control-socket","--workers=2","--threads=4","--access-logfile=-","app:app"]
