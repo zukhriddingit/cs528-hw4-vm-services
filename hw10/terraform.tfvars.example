@@ -1,0 +1,4 @@
+project      = "quick-formula-457319-q3"
+pages_bucket = "cloud_hw2_bucket"
+region       = "us-west1"
+data_region  = "us-central1"
