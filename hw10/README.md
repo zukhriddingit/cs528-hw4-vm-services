@@ -36,8 +36,7 @@ Both VM roles boot Ubuntu 24.04 and install the pinned Python dependencies under
 export COURSE_CLIENT="$HOME/Downloads/http-client"
 bash scripts/smoke.sh
 bash scripts/dump-db.sh > evidence/db-before-failover.json
-gcloud logging read "logName=\"projects/$PROJECT_ID/logs/hw10-web\"" \
-  --project="$PROJECT_ID" --freshness=1h --limit=100 --format=json > evidence/cloud-logs.json
+python3 scripts/capture-logs.py
 ```
 
 The smoke script waits for two HEALTHY backend identities on GET /health. It runs the provided client's unmodified Python 3.12 entry point on the listener VM, sends 15 seeded requests, then runs 11 curl cases. The extractor is for the supplied macOS PyInstaller build. The test copies only its Python bytecode to the Ubuntu Python 3.12 VM. Client and curl output and listener stdout go under `evidence/`. GET /0.html and POST / with JSON `{"file":"0.html"}` return the same file. The server returns WARNING for a missing file, ERROR for each unsupported method and CRITICAL for the assignment's forbidden countries. Those denials also go to the Pub/Sub listener. Health checks bypass both application tables.
